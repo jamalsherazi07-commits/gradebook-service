@@ -60,3 +60,24 @@
 - Rejected deleting or weakening the given `test_normal_class` in `tests/test_ranking.py`; new tests were added next to it instead.
 - Rejected rewriting `ranking.py` in one large change; each review problem got its own failing test and its own commit.
 - Rejected changing the letter-grade thresholds or the attendance rule (75 % is enough) while refactoring; only the bug found by bisect was fixed.
+
+
+---
+
+# Lab 11
+
+## What AI generated
+- Assisted in adding `pyproject.toml` packaging metadata (`[build-system]`, `[project]`, `[project.optional-dependencies]`, `[tool.setuptools]`), `.gitattributes`, and `.gitignore` exclusions.
+- Assisted in writing `lock.py` (with mypy/ruff-clean formatting), recording dependency lock/drift output and wheel inspection in `NOTES.md`, and updating `README.md` with reproducible fresh-clone `Setup` instructions.
+- Generated the Lab 11 PDF/Word report and evidence screenshots locally outside the git repository.
+
+## What I checked
+- Verified `pytest` (all 74 tests passing) before every commit.
+- Tested deleting and rebuilding `.venv` purely from `requirements.txt` and confirmed `python lock.py` followed by `git diff requirements.txt` produced zero diff.
+- Triggered real dependency drift with `pytest==8.0.0`, inspected `git diff requirements.txt`, and restored the locked state cleanly.
+- Built the wheel with `python -m build`, installed it into a separate `..\wheel-test` environment, and confirmed `import result; print(result.letter(70))` printed `B`.
+- Verified `ruff check .`, `mypy lock.py result.py attendance.py ranking.py export.py tests`, and a fresh `git clone` setup following only `README.md`.
+
+## What I rejected and why
+- Rejected omitting `hypothesis` from the `[project.optional-dependencies].dev` list, because `tests/test_properties.py` depends on `hypothesis` and would otherwise fail when rebuilding `.venv` from `requirements.txt` alone.
+- Rejected committing `.venv/`, `dist/`, `build/`, or `*.egg-info/`, since all build artifacts and virtual environments must be regenerated from `pyproject.toml` and `requirements.txt`.
