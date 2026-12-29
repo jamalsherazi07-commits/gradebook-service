@@ -57,3 +57,27 @@ Rebasing rewrites commit history by creating brand-new commit objects with new h
 ## Task 3: Locked Dependencies (`requirements.txt`)
 - **Packages asked for in `[project.optional-dependencies].dev`:** `pytest`, `ruff`, `mypy`, `build` *(plus `hypothesis` required by `tests/test_properties.py`)*.
 - **Two transitive packages in `requirements.txt` not asked for directly:** `pluggy==1.7.0` (pulled in by `pytest`) and `pyproject_hooks==1.3.3` (pulled in by `build`).
+
+## Task 4: Rebuilding & Dependency Drift
+When rebuilding `.venv` from `requirements.txt` and running `python lock.py`, `git diff requirements.txt` returned empty (exact match). After deliberately installing `pytest==8.0.0`, `python lock.py` detected the drift:
+
+```diff
+--- a/requirements.txt
++++ b/requirements.txt
+@@ -11,7 +11,7 @@ pathspec==1.1.1
+ pluggy==1.7.0
+ Pygments==2.21.1
+ pyproject_hooks==1.3.3
+-pytest==9.2.0
++pytest==8.0.0
+ ruff==0.17.8
+ sortedcontainers==2.4.0
+ typing_extensions==4.16.0
+```
+
+Restoring with `git checkout requirements.txt`, `python -m pip install -r requirements.txt`, and `python lock.py` returned `git diff requirements.txt` to empty.
+
+## Task 5: Wheel Contents (`dist/gradebook_service-0.1.0-py3-none-any.whl`)
+- **Files inside the wheel:** `attendance.py`, `errors.py`, `export.py`, `gradebook.py`, `models.py`, `ranking.py`, `report.py`, `result.py`, `rules.py`, and package metadata (`gradebook_service-0.1.0.dist-info/METADATA`, `WHEEL`, `top_level.txt`, `RECORD`).
+- **Project files NOT in the wheel:** `tests/` (all test modules), `tools/`, `requests/`, `lock.py`, `requirements.txt`, `pyproject.toml`, `pytest.ini`, `.gitignore`, `.gitattributes`, `.coveragerc`, `NOTES.md`, `REVIEW.md`, `README.md`, `AI-USAGE.md`, and `.venv/`.
+- Installing the wheel in isolated `..\wheel-test` and running `import result; print(result.letter(70))` printed `B`.
