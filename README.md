@@ -67,24 +67,19 @@ gradebook-service/
 
 ---
 
-## Quick Start
+## Setup
 
-### 1. Set up environment
+Run these five commands on a fresh clone to create a reproducible environment and run the test suite:
 
 ```bash
-git clone https://github.com/jamalsherazi07-commits/gradebook-service.git
-cd gradebook-service
-
 python -m venv .venv
-# Windows PowerShell:
-.\.venv\Scripts\Activate.ps1
-# macOS / Linux:
-# source .venv/bin/activate
-
-pip install -r requirements.txt
+# Windows PowerShell: .\.venv\Scripts\activate   |   Linux/macOS: source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m pip install -e . --no-deps
+python -m pytest
 ```
 
-### 2. Run the HTTP server
+### Run the HTTP server
 
 ```bash
 python gradebook.py          # Starts on DEFAULT_PORT = 8000 (persists to gradebook.json)
@@ -149,3 +144,4 @@ mypy .                  # Run strict static type checking across source and test
 | **Lab 8** (`legacy-seams`) | HTTP characterisation tests & breaking global `STATE` in `pct()` | `tests/test_http.py`, `tests/test_pct.py`, `tests/test_properties.py` |
 | **Lab 9** (`solid`) | Single Responsibility, Open/Closed (`FORMATTERS`), Dependency Inversion | `export.py`, `tests/test_export.py` |
 | **Lab 10** (`main`) | Small commits, merge conflict resolution, rebasing, `git bisect`, AI code review | `result.py`, `attendance.py`, `ranking.py`, `REVIEW.md`, `NOTES.md` |
+| **Lab 11** (`repro`) | Reproducible builds, pinned `requirements.txt`, wheel packaging, fresh-clone setup | `pyproject.toml`, `lock.py`, `requirements.txt`, `.gitattributes` |

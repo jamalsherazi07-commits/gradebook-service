@@ -81,3 +81,15 @@ Restoring with `git checkout requirements.txt`, `python -m pip install -r requir
 - **Files inside the wheel:** `attendance.py`, `errors.py`, `export.py`, `gradebook.py`, `models.py`, `ranking.py`, `report.py`, `result.py`, `rules.py`, and package metadata (`gradebook_service-0.1.0.dist-info/METADATA`, `WHEEL`, `top_level.txt`, `RECORD`).
 - **Project files NOT in the wheel:** `tests/` (all test modules), `tools/`, `requests/`, `lock.py`, `requirements.txt`, `pyproject.toml`, `pytest.ini`, `.gitignore`, `.gitattributes`, `.coveragerc`, `NOTES.md`, `REVIEW.md`, `README.md`, `AI-USAGE.md`, and `.venv/`.
 - Installing the wheel in isolated `..\wheel-test` and running `import result; print(result.letter(70))` printed `B`.
+
+## Task 6: Questions & Answers
+
+### (a) Range or pin — when do you use each?
+- **Version ranges** (e.g., `pytest>=8`) are used in `pyproject.toml` to declare what compatible versions the project accepts when someone develops or installs it as a library.
+- **Exact pins** (e.g., `pytest==9.2.0`) are used in the lockfile (`requirements.txt`) to freeze the exact version of every direct and transitive package so teammates and CI servers reproduce the identical environment every time.
+
+### (b) Why is `requirements.txt` committed, while `.venv` is not?
+`requirements.txt` is a tiny, cross-platform text file whose changes can be reviewed via `git diff`, whereas `.venv` contains thousands of megabytes of OS-specific binaries and compiled packages that break across Windows/Linux/macOS and can always be rebuilt deterministically from `requirements.txt`.
+
+### (c) Why test the setup steps on a fresh copy?
+Testing on a fresh `git clone` outside your working directory catches hidden local-only dependencies (uncommitted files, global packages installed outside `.venv`, OS-specific assumptions, or editable path leaks) before a teammate or CI runner hits them.
