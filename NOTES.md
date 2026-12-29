@@ -102,6 +102,7 @@ Testing on a fresh `git clone` outside your working directory catches hidden loc
 ## Task 1: First CI Workflow
 - Created branch `ci` and added `.github/workflows/ci.yml` running `python -m pytest` on `ubuntu-latest` (`Python 3.12`) after installing `requirements.txt` and `pip install -e . --no-deps`.
 - Added `# Lab 12` section to `AI-USAGE.md`.
+- **Observed GitHub Actions Run:** Workflow `CI` — `Task 1: Add initial GitHub Actions CI workflow and Lab 12 AI-USAGE.md` (Run `#52486470629`, commit `3f2f7e1`), status `success`; job `checks` ran for **24s** (`08:58:48Z` to `08:59:12Z`; total workflow run **33s**).
 
 ## Task 2 & Task 3: Quality Gates and Red Build (`bad` branch)
 - Added `ruff check .` and `mypy lock.py result.py attendance.py ranking.py export.py gradebook.py models.py rules.py errors.py report.py tests` after `python -m pytest`.
@@ -111,4 +112,22 @@ Testing on a fresh `git clone` outside your working directory catches hidden loc
    --> result.py:1:8
   ```
 - **Why the job turns red even though earlier steps pass:** `actions/checkout@v4`, `actions/setup-python@v5`, `pip install -r requirements.txt`, `pip install -e . --no-deps`, and `python -m pytest` (74 passed) all succeed, but GitHub Actions stops at the first non-zero exit code (`ruff check .` exits with `1`), marking the entire job red and skipping `mypy`.
-- Removed the unused `import os` on `bad` and committed, turning all checks green again.
+- Removed the unused `import os` on `bad` (`0b824fa`, Run `#52487244033`), turning all checks green again (`success` after intentional red Run `#52486624571` on `e99ea58` where `pytest` succeeded, `ruff check .` failed, and `mypy` was skipped).
+
+## Task 4 & Task 5: Matrix, Caching (`cache: pip`) & CI Badge
+- Added `strategy.matrix` for Python `["3.11", "3.12", "3.13"]` (`1bfb6cf`, Run `#52487248140`); all three jobs (`checks (3.11)`, `checks (3.12)`, `checks (3.13)`) finished `success`.
+- Added `cache: pip` under `actions/setup-python@v5` and added the CI badge (`![CI](...)`) to `README.md` (`8bccd60`), followed by an empty commit (`Run CI again`, `69023aa`).
+- **Measured `python -m pip install -r requirements.txt` step durations:**
+  - **First run (`8bccd60`, Run `#52487414654`, 35s total):** `9s` on Python `3.11`, `7s` on Python `3.12`, `7s` on Python `3.13`.
+  - **Second cached run (`69023aa`, Run `#52487599754`, 28s total):** `4s` on Python `3.11`, `5s` on Python `3.12`, `7s` on Python `3.13`.
+
+## Task 6: Questions & Answers
+
+### (a) What is a quality gate?
+A quality gate is an automated check (such as `pytest`, `ruff check .`, or `mypy`) that every code change must pass before it can be merged. If any gate fails (exits non-zero), the CI status turns red and blocks the merge.
+
+### (b) What can a matrix find that one Python version cannot?
+A matrix runs the same tests and checks across multiple Python versions (here `3.11`, `3.12`, and `3.13`), catching version-specific syntax errors, deprecated or newly added stdlib APIs (e.g., `datetime.UTC` introduced in 3.11), and behavioral or wheel/dependency incompatibilities that only surface on another interpreter version.
+
+### (c) Why protect `main`?
+Protecting `main` enforces that nobody (not even administrators) can push directly to `main` or merge a pull request with failing checks or missing reviews, guaranteeing that `main` stays deployable and passing at all times.
