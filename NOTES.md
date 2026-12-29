@@ -53,3 +53,7 @@ Rebasing rewrites commit history by creating brand-new commit objects with new h
 - **Python version:** `Python 3.12.10`
 - **Installed pytest version:** `pytest 9.2.0`
 - **Why a classmate installing `pytest` next month could get a different version:** Running `pip install pytest` without a version pin always resolves and downloads the latest release published on PyPI at install time, so a future release (e.g., `9.3.0` or `10.0.0`) or updated transitive dependencies could change behavior between machines.
+
+## Task 3: Locked Dependencies (`requirements.txt`)
+- **Packages asked for in `[project.optional-dependencies].dev`:** `pytest`, `ruff`, `mypy`, `build` *(plus `hypothesis` required by `tests/test_properties.py`)*.
+- **Two transitive packages in `requirements.txt` not asked for directly:** `pluggy==1.7.0` (pulled in by `pytest`) and `pyproject_hooks==1.3.3` (pulled in by `build`).
