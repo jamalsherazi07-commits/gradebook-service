@@ -43,3 +43,13 @@ Rebasing rewrites commit history by creating brand-new commit objects with new h
 
 ### (c) Why did the given test of `ranking.py` pass although the code had problems?
 `test_normal_class` only checked the happy path: two students with positive scores (`84.0` and `40.0`), a non-empty class, and a single call to `honour_list("Ayesha")`. It never tested edge cases like a `0.0` top score (Rule 1), an empty `{}` dictionary (Rule 2), or calling `honour_list` a second time without a list (Rule 3), demonstrating that passing tests only prove the tested cases work.
+
+
+---
+
+# Lab 11 notes
+
+## Task 1: Environment & Unpinned Package Version
+- **Python version:** `Python 3.12.10`
+- **Installed pytest version:** `pytest 9.2.0`
+- **Why a classmate installing `pytest` next month could get a different version:** Running `pip install pytest` without a version pin always resolves and downloads the latest release published on PyPI at install time, so a future release (e.g., `9.3.0` or `10.0.0`) or updated transitive dependencies could change behavior between machines.
