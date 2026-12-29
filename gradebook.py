@@ -54,7 +54,7 @@ def pct(state: dict[str, Any], sid: str) -> str:
 
 def now() -> str:
     """Return the current UTC timestamp as an ISO string."""
-    return str(datetime.datetime.now(datetime.timezone.utc))
+    return str(datetime.datetime.now(datetime.UTC))
 
 
 def add_mark(
@@ -211,7 +211,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
             record = {
                 "id": student.id,
                 "name": student.name,
-                "joined": str(datetime.datetime.now(datetime.timezone.utc)),
+                "joined": str(datetime.datetime.now(datetime.UTC)),
             }
             STATE["students"][student.id] = record
             save()
