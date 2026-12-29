@@ -81,3 +81,22 @@
 ## What I rejected and why
 - Rejected omitting `hypothesis` from the `[project.optional-dependencies].dev` list, because `tests/test_properties.py` depends on `hypothesis` and would otherwise fail when rebuilding `.venv` from `requirements.txt` alone.
 - Rejected committing `.venv/`, `dist/`, `build/`, or `*.egg-info/`, since all build artifacts and virtual environments must be regenerated from `pyproject.toml` and `requirements.txt`.
+
+
+---
+
+# Lab 12
+
+## What AI generated
+- Assisted in authoring `.github/workflows/ci.yml` across progressive tasks: initial pytest job, adding `ruff check .` and `mypy` quality gates, configuring the Python `["3.11", "3.12", "3.13"]` matrix, and enabling `cache: pip`.
+- Assisted in documenting the intentional red-build experiment (`bad` branch with unused `import os` in `result.py`), CI timing/badge updates, and Lab 12 reflection answers in `NOTES.md`.
+- Generated the Lab 12 Word report and terminal evidence screenshots locally outside the git repository.
+
+## What I checked
+- Ran `pytest`, `ruff check .`, and `mypy lock.py result.py attendance.py ranking.py export.py tests` locally before every push so CI is never the first tool to catch an error (except the intentional `bad` and `red` branch experiments).
+- Verified the exact YAML indentation (spaces only) in `.github/workflows/ci.yml` and confirmed the unused `import os` error caught by `ruff check .` (`F401`).
+- Verified that `requirements.txt` and `pyproject.toml` contain all runtime and dev dependencies (`hypothesis`, `pytest`, `ruff`, `mypy`) needed on a clean `ubuntu-latest` CI runner.
+
+## What I rejected and why
+- Rejected ignoring or suppressing `F401` or removing `ruff` / `mypy` from CI when `bad` failed; fixed the unused import in `result.py` instead so all quality gates stay strict.
+- Rejected enabling `continue-on-error: true` on any quality gate step, because failing tests, lint errors, or type errors must fail the CI job and block merges to `main`.
