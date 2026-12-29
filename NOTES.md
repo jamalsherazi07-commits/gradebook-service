@@ -112,3 +112,18 @@ Testing on a fresh `git clone` outside your working directory catches hidden loc
   ```
 - **Why the job turns red even though earlier steps pass:** `actions/checkout@v4`, `actions/setup-python@v5`, `pip install -r requirements.txt`, `pip install -e . --no-deps`, and `python -m pytest` (74 passed) all succeed, but GitHub Actions stops at the first non-zero exit code (`ruff check .` exits with `1`), marking the entire job red and skipping `mypy`.
 - Removed the unused `import os` on `bad` and committed, turning all checks green again.
+
+## Task 5: Caching (`cache: pip`) & CI Badge
+- Added `cache: pip` under `actions/setup-python@v5` and added the CI badge (`![CI](...)`) to `README.md`.
+- Committed an empty commit (`Run CI again`) to compare cached vs. uncached `python -m pip install -r requirements.txt` step duration once pushed to GitHub Actions.
+
+## Task 6: Questions & Answers
+
+### (a) What is a quality gate?
+A quality gate is an automated check (such as `pytest`, `ruff check .`, or `mypy`) that every code change must pass before it can be merged. If any gate fails (exits non-zero), the CI status turns red and blocks the merge.
+
+### (b) What can a matrix find that one Python version cannot?
+A matrix runs the same tests and checks across multiple Python versions (here `3.11`, `3.12`, and `3.13`), catching version-specific syntax errors, deprecated or newly added stdlib APIs (e.g., `datetime.UTC` introduced in 3.11), and behavioral or wheel/dependency incompatibilities that only surface on another interpreter version.
+
+### (c) Why protect `main`?
+Protecting `main` enforces that nobody (not even administrators) can push directly to `main` or merge a pull request with failing checks or missing reviews, guaranteeing that `main` stays deployable and passing at all times.
