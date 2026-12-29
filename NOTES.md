@@ -102,3 +102,13 @@ Testing on a fresh `git clone` outside your working directory catches hidden loc
 ## Task 1: First CI Workflow
 - Created branch `ci` and added `.github/workflows/ci.yml` running `python -m pytest` on `ubuntu-latest` (`Python 3.12`) after installing `requirements.txt` and `pip install -e . --no-deps`.
 - Added `# Lab 12` section to `AI-USAGE.md`.
+
+## Task 2 & Task 3: Quality Gates and Red Build (`bad` branch)
+- Added `ruff check .` and `mypy lock.py result.py attendance.py ranking.py export.py gradebook.py models.py rules.py errors.py report.py tests` after `python -m pytest`.
+- On branch `bad`, adding unused `import os` to `result.py` caused `ruff check .` to fail with:
+  ```text
+  F401 [*] `os` imported but unused
+   --> result.py:1:8
+  ```
+- **Why the job turns red even though earlier steps pass:** `actions/checkout@v4`, `actions/setup-python@v5`, `pip install -r requirements.txt`, `pip install -e . --no-deps`, and `python -m pytest` (74 passed) all succeed, but GitHub Actions stops at the first non-zero exit code (`ruff check .` exits with `1`), marking the entire job red and skipping `mypy`.
+- Removed the unused `import os` on `bad` and committed, turning all checks green again.
