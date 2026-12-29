@@ -93,3 +93,12 @@ Restoring with `git checkout requirements.txt`, `python -m pip install -r requir
 
 ### (c) Why test the setup steps on a fresh copy?
 Testing on a fresh `git clone` outside your working directory catches hidden local-only dependencies (uncommitted files, global packages installed outside `.venv`, OS-specific assumptions, or editable path leaks) before a teammate or CI runner hits them.
+
+
+---
+
+# Lab 12 notes
+
+## Task 1: First CI Workflow
+- Created branch `ci` and added `.github/workflows/ci.yml` running `python -m pytest` on `ubuntu-latest` (`Python 3.12`) after installing `requirements.txt` and `pip install -e . --no-deps`.
+- Added `# Lab 12` section to `AI-USAGE.md`.
