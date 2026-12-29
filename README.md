@@ -1,6 +1,7 @@
 # gradebook-service
 
-[![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+![CI](https://github.com/jamalsherazi07-commits/gradebook-service/actions/workflows/ci.yml/badge.svg)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Tests](https://img.shields.io/badge/pytest-74%20passed-2ea44f)](./tests)
 [![Ruff](https://img.shields.io/badge/lint-ruff-261230?logo=ruff)](https://docs.astral.sh/ruff/)
 [![Mypy](https://img.shields.io/badge/types-mypy%20strict-blue)](https://mypy-lang.org/)
@@ -145,3 +146,4 @@ mypy .                  # Run strict static type checking across source and test
 | **Lab 9** (`solid`) | Single Responsibility, Open/Closed (`FORMATTERS`), Dependency Inversion | `export.py`, `tests/test_export.py` |
 | **Lab 10** (`main`) | Small commits, merge conflict resolution, rebasing, `git bisect`, AI code review | `result.py`, `attendance.py`, `ranking.py`, `REVIEW.md`, `NOTES.md` |
 | **Lab 11** (`repro`) | Reproducible builds, pinned `requirements.txt`, wheel packaging, fresh-clone setup | `pyproject.toml`, `lock.py`, `requirements.txt`, `.gitattributes` |
+| **Lab 12** (`ci`) | GitHub Actions CI, `pytest`/`ruff`/`mypy` quality gates, 3.11–3.13 matrix, caching | `.github/workflows/ci.yml`, CI badge in `README.md` |
